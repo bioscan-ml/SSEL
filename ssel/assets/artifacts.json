@@ -1,0 +1,81 @@
+{
+  "repo_id": "bioscan-ml/ssel",
+  "revision": "89cf0f91097a0cab9c464ff9a774673552fc700a",
+  "models": {
+    "el": {
+      "checkpoint": {
+        "path": "Ver_1_0/ckpt/bioscan_clip/bioscan_5m/UniReps_EL_no_radius_barrier_4rank_posneg_768d_nonres_gap05_15epochs_seed42/last.pth",
+        "sha256": "b867680474bf7e1a77b48c580bc630e53d78526637c35be7434c09774e12c4df",
+        "size": 452784372
+      }
+    },
+    "sel": {
+      "checkpoint": {
+        "path": "Ver_1_0/ckpt/bioscan_clip/bioscan_5m/UniReps_SEL_basic_no_radius_barrier_4rank_posneg_768d_nonres_gap05_15epochs_seed42/last.pth",
+        "sha256": "542478eb799eea14243c8b4606d926db51585fde5852a2d79c097c577f8a50c3",
+        "size": 452784372
+      }
+    },
+    "ssel": {
+      "checkpoint": {
+        "path": "Ver_1_0/ckpt/bioscan_clip/bioscan_5m/SEL_structure_v2_768d_dna_nonres_margin05_gap05_weight10_15epochs_seed42/last.pth",
+        "sha256": "cd98e1d8088524594719f3a45186950a2b7fac779708408c2577b42db33f71bc",
+        "size": 452784372
+      }
+    },
+    "no-direct-placement": {
+      "checkpoint": {
+        "path": "Ver_1_0/ckpt/bioscan_clip/bioscan_5m/UniReps_SEL_full_no_direct_placement_768d_nonres_gap05_15epochs_seed42_retry_20261008/last.pth",
+        "sha256": "239a7b952d0531f54a30baaf88fc37fbb7f0ab6071252b18af4de33f4835ad78",
+        "size": 452784372
+      }
+    },
+    "frozen-labels": {
+      "checkpoint": {
+        "path": "Ver_1_0/ckpt/bioscan_clip/bioscan_5m/UniReps_SEL_full_frozen_labels_768d_nonres_gap05_15epochs_seed42/last.pth",
+        "sha256": "a4b717541a82994ab8733205676249c9660243fc43aa6666e1be3840953ed8b2",
+        "size": 452784799
+      }
+    },
+    "sel-nesting": {
+      "checkpoint": {
+        "path": "Ver_1_0/ckpt/bioscan_clip/bioscan_5m/UniReps_SEL_basic_plus_nesting_768d_nonres_gap05_15epochs_seed42/last.pth",
+        "sha256": "453a80378a8062c102040922aa3d1302d0a891f0e20b286b47a3f214b6a5fb44",
+        "size": 452784799
+      }
+    },
+    "sel-separation": {
+      "checkpoint": {
+        "path": "Ver_1_0/ckpt/bioscan_clip/bioscan_5m/UniReps_SEL_basic_plus_sibling_separation_768d_nonres_gap05_15epochs_seed42/last.pth",
+        "sha256": "2e4b3d82f94f5e8359f483875f58aac647c4b6c79c47890e864f648b999fda08",
+        "size": 452784799
+      }
+    },
+    "sel-allocation": {
+      "checkpoint": {
+        "path": "Ver_1_0/ckpt/bioscan_clip/bioscan_5m/UniReps_SEL_basic_plus_allocation_768d_nonres_gap05_15epochs_seed42/last.pth",
+        "sha256": "74064b88cb700e226975a78e9ae012bacbcf01763bbe69c22a5dac3a81f892d6",
+        "size": 452784799
+      }
+    },
+    "ssel-40epochs": {
+      "checkpoint": {
+        "path": "Ver_1_1/ckpt/bioscan_clip/bioscan_5m/SSEL_granularity_comparison_768d_dna_only_nonres_40epochs_seed42/last.pth",
+        "sha256": "25680fbc63925526707d1ff523fa6aa39ae445c1310c30de61aa9db10d87c9bd",
+        "size": 452784372
+      }
+    }
+  },
+  "shared": {
+    "mapping": {
+      "path": "Ver_1_0/data/BIOSCAN_5M/global_label_to_id_mapping.json",
+      "sha256": "5aebf3bc9d0f4802407a69ab17f61202608aee387d29c659ce8d8d0adf97c700",
+      "size": 9984003
+    }
+  },
+  "candidate_source": {
+    "split": "no_split_and_seen_train",
+    "ids_file": "ssel/assets/candidate_ids.json",
+    "parents_file": "ssel/assets/taxonomy.json"
+  }
+}

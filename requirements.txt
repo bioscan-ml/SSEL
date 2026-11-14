@@ -1,0 +1,6 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy==1.26.4
+torch==2.0.1+cpu
+transformers==4.29.2
+huggingface-hub==0.36.2
+h5py==3.14.0

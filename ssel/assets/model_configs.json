@@ -1,0 +1,425 @@
+{
+  "el": {
+    "source_config_sha256": "572879d31953e4348679b459d0275314ae4d6f178af55e3c7f244db413f627be",
+    "config": {
+      "model_config": {
+        "model_output_name": "UniReps_EL_no_radius_barrier_4rank_posneg_768d_nonres_gap05_15epochs_seed42",
+        "dna_output_pipeline": "transformed_hidden_state_mean",
+        "output_dim": 768,
+        "for_bio_clip": false,
+        "dna": {
+          "model": "barcode_bert",
+          "input_type": "sequence"
+        },
+        "hyperbolic_space": {
+          "curv_init": 1.0,
+          "min_radius": 0.1,
+          "sel_clamp_feature_alpha_max": true,
+          "entailment_geometry": "hyperbolic",
+          "nearest_neighbor_metric_cross_modality": "angle",
+          "inference_project_to_hyperbolic_space": true,
+          "stacked_entailment": {
+            "embedding_dim": 768,
+            "label_table": {
+              "enabled": true,
+              "add_dna_bin_level": false
+            },
+            "dna_projection": {
+              "enabled": true,
+              "type": "mlp",
+              "activation": "gelu",
+              "dropout": 0.0,
+              "input_dim": 768,
+              "hidden_dim": 1536,
+              "output_dim": 768,
+              "residual": false,
+              "normalize": false
+            }
+          }
+        }
+      },
+      "barcodebert_setting": {
+        "old_model_setting": {
+          "k": 5,
+          "max_len": 660
+        }
+      }
+    }
+  },
+  "sel": {
+    "source_config_sha256": "239b8a4812832f45753f30365431b997628a5404b28f5f4c8931831886c97066",
+    "config": {
+      "model_config": {
+        "model_output_name": "UniReps_SEL_basic_no_radius_barrier_4rank_posneg_768d_nonres_gap05_15epochs_seed42",
+        "dna_output_pipeline": "transformed_hidden_state_mean",
+        "output_dim": 768,
+        "for_bio_clip": false,
+        "dna": {
+          "model": "barcode_bert",
+          "input_type": "sequence"
+        },
+        "hyperbolic_space": {
+          "curv_init": 1.0,
+          "min_radius": 0.1,
+          "sel_clamp_feature_alpha_max": true,
+          "entailment_geometry": "hyperbolic",
+          "nearest_neighbor_metric_cross_modality": "angle",
+          "inference_project_to_hyperbolic_space": true,
+          "stacked_entailment": {
+            "embedding_dim": 768,
+            "label_table": {
+              "enabled": true,
+              "add_dna_bin_level": false
+            },
+            "dna_projection": {
+              "enabled": true,
+              "type": "mlp",
+              "activation": "gelu",
+              "dropout": 0.0,
+              "input_dim": 768,
+              "hidden_dim": 1536,
+              "output_dim": 768,
+              "residual": false,
+              "normalize": false
+            }
+          }
+        }
+      },
+      "barcodebert_setting": {
+        "old_model_setting": {
+          "k": 5,
+          "max_len": 660
+        }
+      }
+    }
+  },
+  "ssel": {
+    "source_config_sha256": "c5a186a3e3b5abcdc647a9f612df8c0bf8ef2d302a1f6d861a0d8091dbe7eb91",
+    "config": {
+      "model_config": {
+        "model_output_name": "SEL_structure_v2_768d_dna_nonres_margin05_gap05_weight10_15epochs_seed42",
+        "dna_output_pipeline": "transformed_hidden_state_mean",
+        "output_dim": 768,
+        "for_bio_clip": false,
+        "dna": {
+          "model": "barcode_bert",
+          "input_type": "sequence"
+        },
+        "hyperbolic_space": {
+          "curv_init": 1.0,
+          "min_radius": 0.1,
+          "sel_clamp_feature_alpha_max": true,
+          "entailment_geometry": "hyperbolic",
+          "nearest_neighbor_metric_cross_modality": "angle",
+          "inference_project_to_hyperbolic_space": true,
+          "stacked_entailment": {
+            "embedding_dim": 768,
+            "label_table": {
+              "enabled": true,
+              "add_dna_bin_level": false
+            },
+            "dna_projection": {
+              "enabled": true,
+              "type": "mlp",
+              "activation": "gelu",
+              "dropout": 0.0,
+              "input_dim": 768,
+              "hidden_dim": 1536,
+              "output_dim": 768,
+              "residual": false,
+              "normalize": false
+            }
+          }
+        }
+      },
+      "barcodebert_setting": {
+        "old_model_setting": {
+          "k": 5,
+          "max_len": 660
+        }
+      }
+    }
+  },
+  "no-direct-placement": {
+    "source_config_sha256": "e69d60ad6e49ecc5857ab97fd404ce1b6ae9154bfa09433ae4315726799730ed",
+    "config": {
+      "model_config": {
+        "model_output_name": "UniReps_SEL_full_no_direct_placement_768d_nonres_gap05_15epochs_seed42_retry_20261008",
+        "dna_output_pipeline": "transformed_hidden_state_mean",
+        "output_dim": 768,
+        "for_bio_clip": false,
+        "dna": {
+          "model": "barcode_bert",
+          "input_type": "sequence"
+        },
+        "hyperbolic_space": {
+          "curv_init": 1.0,
+          "min_radius": 0.1,
+          "sel_clamp_feature_alpha_max": true,
+          "entailment_geometry": "hyperbolic",
+          "nearest_neighbor_metric_cross_modality": "angle",
+          "inference_project_to_hyperbolic_space": true,
+          "stacked_entailment": {
+            "embedding_dim": 768,
+            "label_table": {
+              "enabled": true,
+              "add_dna_bin_level": false
+            },
+            "dna_projection": {
+              "enabled": true,
+              "type": "mlp",
+              "activation": "gelu",
+              "dropout": 0.0,
+              "input_dim": 768,
+              "hidden_dim": 1536,
+              "output_dim": 768,
+              "residual": false,
+              "normalize": false
+            }
+          }
+        }
+      },
+      "barcodebert_setting": {
+        "old_model_setting": {
+          "k": 5,
+          "max_len": 660
+        }
+      }
+    }
+  },
+  "frozen-labels": {
+    "source_config_sha256": "a1af3241e0ed2e252142d5bfbc1dec4cbb6b31902718bebca024813aa7bd10ad",
+    "config": {
+      "model_config": {
+        "model_output_name": "UniReps_SEL_full_frozen_labels_768d_nonres_gap05_15epochs_seed42",
+        "dna_output_pipeline": "transformed_hidden_state_mean",
+        "output_dim": 768,
+        "for_bio_clip": false,
+        "dna": {
+          "model": "barcode_bert",
+          "input_type": "sequence"
+        },
+        "hyperbolic_space": {
+          "curv_init": 1.0,
+          "min_radius": 0.1,
+          "sel_clamp_feature_alpha_max": true,
+          "entailment_geometry": "hyperbolic",
+          "nearest_neighbor_metric_cross_modality": "angle",
+          "inference_project_to_hyperbolic_space": true,
+          "stacked_entailment": {
+            "embedding_dim": 768,
+            "label_table": {
+              "enabled": true,
+              "add_dna_bin_level": false
+            },
+            "dna_projection": {
+              "enabled": true,
+              "type": "mlp",
+              "activation": "gelu",
+              "dropout": 0.0,
+              "input_dim": 768,
+              "hidden_dim": 1536,
+              "output_dim": 768,
+              "residual": false,
+              "normalize": false
+            }
+          }
+        }
+      },
+      "barcodebert_setting": {
+        "old_model_setting": {
+          "k": 5,
+          "max_len": 660
+        }
+      }
+    }
+  },
+  "sel-nesting": {
+    "source_config_sha256": "bfe52305f75f33b75ad31757d327e6c6d07beb8a2ca5e95a0c2ed7e0a2bb5961",
+    "config": {
+      "model_config": {
+        "model_output_name": "UniReps_SEL_basic_plus_nesting_768d_nonres_gap05_15epochs_seed42",
+        "dna_output_pipeline": "transformed_hidden_state_mean",
+        "output_dim": 768,
+        "for_bio_clip": false,
+        "dna": {
+          "model": "barcode_bert",
+          "input_type": "sequence"
+        },
+        "hyperbolic_space": {
+          "curv_init": 1.0,
+          "min_radius": 0.1,
+          "sel_clamp_feature_alpha_max": true,
+          "entailment_geometry": "hyperbolic",
+          "nearest_neighbor_metric_cross_modality": "angle",
+          "inference_project_to_hyperbolic_space": true,
+          "stacked_entailment": {
+            "embedding_dim": 768,
+            "label_table": {
+              "enabled": true,
+              "add_dna_bin_level": false
+            },
+            "dna_projection": {
+              "enabled": true,
+              "type": "mlp",
+              "activation": "gelu",
+              "dropout": 0.0,
+              "input_dim": 768,
+              "hidden_dim": 1536,
+              "output_dim": 768,
+              "residual": false,
+              "normalize": false
+            }
+          }
+        }
+      },
+      "barcodebert_setting": {
+        "old_model_setting": {
+          "k": 5,
+          "max_len": 660
+        }
+      }
+    }
+  },
+  "sel-separation": {
+    "source_config_sha256": "5a0fa592dd564f5d6aa353242e42032b362480adac26d794e53320b1616bfd0e",
+    "config": {
+      "model_config": {
+        "model_output_name": "UniReps_SEL_basic_plus_sibling_separation_768d_nonres_gap05_15epochs_seed42",
+        "dna_output_pipeline": "transformed_hidden_state_mean",
+        "output_dim": 768,
+        "for_bio_clip": false,
+        "dna": {
+          "model": "barcode_bert",
+          "input_type": "sequence"
+        },
+        "hyperbolic_space": {
+          "curv_init": 1.0,
+          "min_radius": 0.1,
+          "sel_clamp_feature_alpha_max": true,
+          "entailment_geometry": "hyperbolic",
+          "nearest_neighbor_metric_cross_modality": "angle",
+          "inference_project_to_hyperbolic_space": true,
+          "stacked_entailment": {
+            "embedding_dim": 768,
+            "label_table": {
+              "enabled": true,
+              "add_dna_bin_level": false
+            },
+            "dna_projection": {
+              "enabled": true,
+              "type": "mlp",
+              "activation": "gelu",
+              "dropout": 0.0,
+              "input_dim": 768,
+              "hidden_dim": 1536,
+              "output_dim": 768,
+              "residual": false,
+              "normalize": false
+            }
+          }
+        }
+      },
+      "barcodebert_setting": {
+        "old_model_setting": {
+          "k": 5,
+          "max_len": 660
+        }
+      }
+    }
+  },
+  "sel-allocation": {
+    "source_config_sha256": "d6e7e10753ec08b141713f2b136e1eef8d17547b33fe82fefceb113a4e878f44",
+    "config": {
+      "model_config": {
+        "model_output_name": "UniReps_SEL_basic_plus_allocation_768d_nonres_gap05_15epochs_seed42",
+        "dna_output_pipeline": "transformed_hidden_state_mean",
+        "output_dim": 768,
+        "for_bio_clip": false,
+        "dna": {
+          "model": "barcode_bert",
+          "input_type": "sequence"
+        },
+        "hyperbolic_space": {
+          "curv_init": 1.0,
+          "min_radius": 0.1,
+          "sel_clamp_feature_alpha_max": true,
+          "entailment_geometry": "hyperbolic",
+          "nearest_neighbor_metric_cross_modality": "angle",
+          "inference_project_to_hyperbolic_space": true,
+          "stacked_entailment": {
+            "embedding_dim": 768,
+            "label_table": {
+              "enabled": true,
+              "add_dna_bin_level": false
+            },
+            "dna_projection": {
+              "enabled": true,
+              "type": "mlp",
+              "activation": "gelu",
+              "dropout": 0.0,
+              "input_dim": 768,
+              "hidden_dim": 1536,
+              "output_dim": 768,
+              "residual": false,
+              "normalize": false
+            }
+          }
+        }
+      },
+      "barcodebert_setting": {
+        "old_model_setting": {
+          "k": 5,
+          "max_len": 660
+        }
+      }
+    }
+  },
+  "ssel-40epochs": {
+    "source_config_sha256": "87376a228c7048a9d763f5116f2908eb278de2ec07a0f30080cb7826c42d7825",
+    "config": {
+      "model_config": {
+        "model_output_name": "SSEL_granularity_comparison_768d_dna_only_nonres_40epochs_seed42",
+        "dna_output_pipeline": "transformed_hidden_state_mean",
+        "output_dim": 768,
+        "for_bio_clip": false,
+        "dna": {
+          "model": "barcode_bert",
+          "input_type": "sequence"
+        },
+        "hyperbolic_space": {
+          "curv_init": 1.0,
+          "min_radius": 0.1,
+          "sel_clamp_feature_alpha_max": true,
+          "entailment_geometry": "hyperbolic",
+          "nearest_neighbor_metric_cross_modality": "angle",
+          "inference_project_to_hyperbolic_space": true,
+          "stacked_entailment": {
+            "embedding_dim": 768,
+            "label_table": {
+              "enabled": true,
+              "add_dna_bin_level": false
+            },
+            "dna_projection": {
+              "enabled": true,
+              "type": "mlp",
+              "activation": "gelu",
+              "dropout": 0.0,
+              "input_dim": 768,
+              "hidden_dim": 1536,
+              "output_dim": 768,
+              "residual": false,
+              "normalize": false
+            }
+          }
+        }
+      },
+      "barcodebert_setting": {
+        "old_model_setting": {
+          "k": 5,
+          "max_len": 660
+        }
+      }
+    }
+  }
+}
