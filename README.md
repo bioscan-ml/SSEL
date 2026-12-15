@@ -63,30 +63,61 @@ barcodes = ["ACGT" * 165]
 predictions = model.predict(barcodes)
 ```
 
-## Evaluate
+## Download the dataset
 
-### DNA classification and novel-species detection
-
-For BIOSCAN-5M evaluation, use the processed HDF5 file with its original splits. Download it only if you want to evaluate the dataset; it is about 190 GB.
+Evaluation uses the processed BIOSCAN-5M HDF5 file, the same file used by [CLIBD](https://github.com/bioscan-ml/clibd#download-dataset). It is about 190 GB because it also contains the specimen images. You do not need it to run inference on your own barcodes.
 
 ```bash
 mkdir -p data
 curl -L --fail --continue-at - \
   -o data/BIOSCAN_5M.hdf5 \
   https://aspis.cmpt.sfu.ca/projects/bioscan/BIOSCAN_CLIP_for_downloading/BIOSCAN_5M.hdf5
-
-python evaluate.py --bundle artifacts --model ssel-40epochs \
-  --data data/BIOSCAN_5M.hdf5 --split test_seen \
-  --device cpu --batch-size 4 --output results/ssel-40epochs-seen
-
-python evaluate.py --bundle artifacts --model ssel-40epochs \
-  --data data/BIOSCAN_5M.hdf5 --split test_unseen \
-  --device cpu --batch-size 4 --output results/ssel-40epochs-unseen
 ```
 
-GPU evaluation uses `--device cuda`. You can select `val_seen` or `val_unseen` instead. `--limit 8` runs a small check rather than the full split.
+If the download is interrupted, run the same command again to resume it.
 
-The evaluator writes compact JSON and CSV results, including micro/macro nearest-label accuracy, correct/wrong cone checks at each rank, and Species rejection. For seen queries, rejection is a false rejection; for unseen queries, rejection is novel-species detection. Accuracy and correct-cone rates are undefined where the true label is absent from the training candidates. Missing labels are excluded from label-supervised metrics.
+The evaluator reads only the DNA barcodes, specimen IDs and taxonomic labels from these splits:
+
+| Split | Barcodes | Species |
+| --- | ---: | --- |
+| `test_seen` | 39,373 | Known from training |
+| `test_unseen` | 7,887 | Not seen during training |
+| `val_seen` | 14,757 | Known from training |
+| `val_unseen` | 8,819 | Not seen during training |
+
+## Evaluate
+
+### DNA classification and novel-species detection
+
+First download the [model weights](#download-weights-and-run-inference). Then check the setup on eight barcodes from each test split:
+
+```bash
+python evaluate.py --bundle artifacts --model ssel-40epochs \
+  --data data/BIOSCAN_5M.hdf5 --split test_seen test_unseen \
+  --limit 8 --device cpu --output results/ssel-40epochs-check
+```
+
+Run the full test splits by removing `--limit`:
+
+```bash
+python evaluate.py --bundle artifacts --model ssel-40epochs \
+  --data data/BIOSCAN_5M.hdf5 --split test_seen test_unseen \
+  --device cpu --output results/ssel-40epochs-test
+```
+
+To evaluate the 15-epoch UniReps model, download it with `python download_weights.py --bundle artifacts --model ssel` and pass `--model ssel`. Use `--split val_seen val_unseen` for validation. We recommend `--device cuda` for full splits; reduce `--batch-size` (default 32) if you run out of memory. Each run needs a new `--output` directory.
+
+The results are saved as `metrics.csv` and `metrics.json`. Each row gives a split, rank and metric, with micro and macro percentages:
+
+| Metric | Meaning |
+| --- | --- |
+| `nearest_label` | The nearest label is the true label. |
+| `in_cone` | The DNA embedding lies inside its true label's cone. |
+| `wrong_cone` | The DNA embedding lies inside at least one other label's cone. |
+| `seen_rejected` | A seen-species barcode lies outside every Species cone (false rejection). |
+| `unseen_detected` | An unseen-species barcode lies outside every Species cone (novel-species detection). |
+
+`nearest_label` and `in_cone` are undefined where the true label is absent from the training labels, such as Species in the unseen splits. Missing labels are excluded.
 
 ### Label structure
 
